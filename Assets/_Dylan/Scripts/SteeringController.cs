@@ -1,4 +1,3 @@
-using System.Linq;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -37,7 +36,6 @@ namespace Dylan
         private InputAction rightTrigger;
         private CurveInteractionCaster leftRay;
         private CurveInteractionCaster rightRay;
-        private XRBaseInteractor[] handInteractors;
 
         private Mode DefaultMode => autopilot.IsAutopilot ? Mode.Autopiloting : Mode.General;
 
@@ -51,10 +49,6 @@ namespace Dylan
                 .GetComponentInChildren<NearFarInteractor>(true).farInteractionCaster;
             rightRay = (CurveInteractionCaster)rightController
                 .GetComponentInChildren<NearFarInteractor>(true).farInteractionCaster;
-
-            handInteractors =
-                leftController.GetComponentsInChildren<XRBaseInteractor>(true)
-                .Concat(rightController.GetComponentsInChildren<XRBaseInteractor>(true)).ToArray();
         }
 
         void OnDisable()
@@ -70,13 +64,13 @@ namespace Dylan
                 case Mode.General:
                 case Mode.Autopiloting:
                     CurrentMode = DefaultMode;
-                    if (CanEnterMap()) EnterMap();
-                    if (CanEnterHelm()) EnterHelm();
+                    if (TriggerHits(mapTable.transform)) EnterMap();
+                    if (TriggerHits(transform)) EnterHelm();
                     break;
 
                 case Mode.Map:
                     if (mapTable.CloseRequested) ExitMap();
-                    else mapTable.UpdateCamera();
+                    else mapTable.UpdateInput();
                     break;
 
                 case Mode.Steering:
@@ -103,13 +97,8 @@ namespace Dylan
         {
             if (CurrentMode is Mode.Steering or Mode.HelmBraking) 
                 helm.UpdateWheel(leftController, rightController);
-            else if (CurrentMode == Mode.Map) mapTable.UpdatePortLabels();
+            else if (CurrentMode == Mode.Map) mapTable.UpdatePortDisplay();
         }
-
-        private bool CanEnterMap() => TriggerHits(mapTable.transform);
-
-        private bool CanEnterHelm() => TriggerHits(transform)
-            && !handInteractors.Any(interactor => interactor.hasSelection);
 
         // Press Trigger while pointing the target.
         private bool TriggerHits(Transform target) =>

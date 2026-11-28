@@ -147,7 +147,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Select Island",
+                    "name": "Select Port",
                     "type": "Value",
                     "id": "79a0cc51-d42f-41b8-9277-000000000006",
                     "expectedControlType": "Vector2",
@@ -157,7 +157,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Confirm Island",
+                    "name": "Confirm Port",
                     "type": "Button",
                     "id": "79a0cc51-d42f-41b8-9277-000000000007",
                     "expectedControlType": "",
@@ -219,7 +219,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Select Island",
+                    "action": "Select Port",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -230,7 +230,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Confirm Island",
+                    "action": "Confirm Port",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

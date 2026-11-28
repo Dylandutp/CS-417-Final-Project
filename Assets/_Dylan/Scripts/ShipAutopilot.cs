@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Shared;
 using UnityEngine;
 using UnityEngine.AI;
@@ -13,42 +12,46 @@ namespace Dylan
 
         private enum Mode { Manual, Navigating, Braking }
 
-        [SerializeField] private SteeringController steeringController;
         [SerializeField] private Stat shipSpeed;
-        [SerializeField] private List<Transform> ports = new();
-        [SerializeField, Min(0f)] private float stoppingDistance = 0.5f;
 
         private NavMeshAgent agent;
         private Mode mode;
-        private Vector3 brakingVelocity;
 
+        public Transform ActivePort { get; private set; }
         internal bool IsAutopilot => mode != Mode.Manual;
 
         void Awake() => agent = GetComponent<NavMeshAgent>();
 
-        public void SelectPort(int index) => TryNavigateTo(ports[index]);
-
-        public bool TryNavigateTo(Transform port)
+        internal void SelectPort(PortDiscovery port)
         {
-            if (steeringController.CurrentMode is
-                SteeringController.Mode.Steering or SteeringController.Mode.HelmBraking)
-                return false;
+            if (!port.IsDiscovered) return;
 
-            if (!agent.isOnNavMesh || !agent.SetDestination(port.position)) return false;
+            Transform destination = port.transform;
+            if (destination == ActivePort)
+            {
+                CancelAutopilot();
+                return;
+            }
 
-            agent.stoppingDistance = stoppingDistance;
-            agent.isStopped = false;
+            if (!agent.isOnNavMesh || !agent.SetDestination(destination.position)) return;
+
             mode = Mode.Navigating;
+            ActivePort = destination;
             shipSpeed.SetValue(0f);
-            return true;
         }
 
         public void CancelAutopilot()
         {
             if (mode != Mode.Navigating) return;
 
-            brakingVelocity = agent.velocity;
+            if (agent.isOnNavMesh)
+            {
+                Vector3 velocity = agent.velocity;
+                agent.ResetPath();
+                agent.velocity = velocity;
+            }
             mode = Mode.Braking;
+            ActivePort = null;
         }
 
         internal void TakeManualControl()
@@ -64,27 +67,22 @@ namespace Dylan
                 ReleaseShip();
                 return;
             }
-            if (mode == Mode.Navigating && agent.pathPending) return;
 
-            if (!agent.hasPath) // Can't find a path
+            bool stopped = agent.velocity.sqrMagnitude <= StoppedSpeed * StoppedSpeed;
+            if (mode == Mode.Braking)
+            {
+                if (stopped) ReleaseShip();
+                return;
+            }
+
+            if (agent.pathPending) return;
+            if (!agent.hasPath)
             {
                 ReleaseShip();
                 return;
             }
 
-            if (mode == Mode.Braking)
-            {
-                brakingVelocity = Vector3.MoveTowards(
-                    brakingVelocity, Vector3.zero, agent.acceleration * Time.deltaTime
-                );
-                if (brakingVelocity == Vector3.zero) ReleaseShip();
-                else agent.velocity = brakingVelocity;
-                return;
-            }
-
-            // Reached the destination
-            if (agent.velocity.sqrMagnitude <= StoppedSpeed * StoppedSpeed &&
-                agent.remainingDistance <= stoppingDistance + 0.01f)
+            if (stopped && agent.remainingDistance <= agent.stoppingDistance + 0.01f)
                 ReleaseShip();
         }
 
@@ -98,9 +96,10 @@ namespace Dylan
             if (agent.isOnNavMesh)
             {
                 agent.ResetPath();
-                agent.isStopped = true;
+                agent.velocity = Vector3.zero;
             }
             mode = Mode.Manual;
+            ActivePort = null;
         }
     }
 }
