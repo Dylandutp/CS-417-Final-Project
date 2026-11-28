@@ -15,6 +15,8 @@ namespace Dylan
         [SerializeField] private XRControls xrControls;
         [SerializeField] private MapTable mapTable;
         [SerializeField] private ShipAutopilot autopilot;
+        [SerializeField] private TutorialDirector tutorials;
+        [SerializeField] private SailingEvents sailingEvents;
 
         [Header("Player")]
         [SerializeField] private XROrigin xrOrigin;
@@ -59,6 +61,8 @@ namespace Dylan
 
         void Update()
         {
+            if (tutorials.UpdateInput(leftRay.castOrigin, rightRay.castOrigin)) return;
+
             switch (CurrentMode)
             {
                 case Mode.General:
@@ -95,6 +99,7 @@ namespace Dylan
 
         void LateUpdate()
         {
+            if (tutorials.ShowingTutorial) return;
             if (CurrentMode is Mode.Steering or Mode.HelmBraking) 
                 helm.UpdateWheel(leftController, rightController);
             else if (CurrentMode == Mode.Map) mapTable.UpdatePortDisplay();
@@ -122,6 +127,7 @@ namespace Dylan
 
             CurrentMode = Mode.Map;
             mapTable.Open();
+            sailingEvents.OnStationEntered.Invoke(this, CurrentMode);
         }
 
         private void ExitMap()
@@ -150,6 +156,7 @@ namespace Dylan
             autopilot.CancelAutopilot();
             CurrentMode = autopilot.IsAutopilot ? Mode.HelmBraking : Mode.Steering;
             steeringHUD.SetActive(true);
+            sailingEvents.OnStationEntered.Invoke(this, CurrentMode);
         }
 
         private void ExitHelm()

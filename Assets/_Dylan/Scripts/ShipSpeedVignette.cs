@@ -57,7 +57,7 @@ namespace Dylan
 
             if (vignetteParameters.apertureSize == targetAperture) return;
 
-            elapsed += Time.unscaledDeltaTime;
+            elapsed += Time.deltaTime;
             
             float t = elapsed / transitionDuration;
             float aperture = Mathf.SmoothStep(startAperture, targetAperture, t);

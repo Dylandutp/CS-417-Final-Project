@@ -12,6 +12,7 @@ namespace Dylan
 
         [SerializeField] private XRControls xrControls;
         [Header("References")]
+        [SerializeField] private SailingEvents sailingEvents;
         [SerializeField] private ShipAutopilot autopilot;
         [SerializeField] private GameObject mapHUD;
         [SerializeField] private Camera mapCamera;
@@ -70,7 +71,23 @@ namespace Dylan
                 portLabels[i].discovery.AssignId(i + 1);
         }
 
-        void OnDisable() => Close();
+        void OnEnable() => sailingEvents.OnPortDiscovered.AddListener(NotifyPortUnlock);
+
+        void OnDisable()
+        {
+            sailingEvents.OnPortDiscovered.RemoveListener(NotifyPortUnlock);
+            Close();
+        }
+
+        private void NotifyPortUnlock(PortDiscovery discovery)
+        {
+            foreach (var port in portLabels)
+            {
+                if (port.discovery != discovery) continue;
+                sailingEvents.OnPortUnlocked.Invoke(this, port.label.GetComponent<TMP_Text>().text);
+                return;
+            }
+        }
 
         internal void UpdateInput()
         {

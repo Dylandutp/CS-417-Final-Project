@@ -7,6 +7,7 @@ namespace Dylan
     public class SeagullSpawner : MonoBehaviour
     {
         [SerializeField] private CookingEvents cookingEvents;
+        [SerializeField] private SailingEvents sailingEvents;
         [SerializeField] private SeagullAI seagullPrefab;
         [SerializeField] private Transform[] spawnPoints;
         [SerializeField, Range(0f, 1f)] private float spawnChance = 0.5f;
@@ -52,8 +53,8 @@ namespace Dylan
 
             Transform spawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
             SeagullAI seagull = Instantiate(seagullPrefab, spawnPoint.position, spawnPoint.rotation, transform.parent);
-            seagull.target = dish;
-            seagull.resource = resource;
+            seagull.ChaseDish(dish, resource);
+            sailingEvents.OnChaseStarted.Invoke(this);
         }
     }
 }

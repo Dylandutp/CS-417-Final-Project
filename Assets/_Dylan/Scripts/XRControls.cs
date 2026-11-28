@@ -13,72 +13,97 @@ namespace Dylan
         [SerializeField] private XROrigin xrOrigin;
         [SerializeField] private PlayerInput playerInput;
 
-        private bool isSuspended;
-        private GameObject[] interactorObjects;
-        private Behaviour[] behaviours;
-        private bool[] interactorWasActive;
-        private bool[] behaviourWasEnabled;
+        private (GameObject target, bool wasActive)[] interactors;
+        private (Behaviour target, bool wasEnabled)[] behaviours;
+        private InputAction[] pausedActions;
+        private bool tutorialSuspendedRig;
+
+        internal bool RigSuspended => interactors != null;
 
         internal InputActionMap GeneralActions => playerInput.actions.FindActionMap("General", true);
         internal InputActionMap HelmActions => playerInput.actions.FindActionMap("Helm", true);
         internal InputActionMap MapActions => playerInput.actions.FindActionMap("Map", true);
-        internal bool IsSuspended => isSuspended;
-
-        void Awake()
-        {
-            interactorObjects = xrOrigin.GetComponentsInChildren<XRBaseInteractor>(true)
-                .Select(interactor => interactor.gameObject).Distinct().ToArray();
-            behaviours = xrOrigin.GetComponentsInChildren<ControllerInputActionManager>(true)
-                .Cast<Behaviour>()
-                .Concat(xrOrigin.GetComponentsInChildren<LocomotionProvider>(true)).ToArray();
-            interactorWasActive = new bool[interactorObjects.Length];
-            behaviourWasEnabled = new bool[behaviours.Length];
-        }
 
         void OnEnable() => playerInput.ActivateInput();
 
         void OnDisable()
         {
+            pausedActions = null;
+            SetRigSuspended(false);
             playerInput.DeactivateInput();
             playerInput.currentActionMap = null;
-            Restore();
         }
 
         internal bool SwitchActionMap(InputActionMap modeActions)
         {
-            if (isSuspended || modeActions.asset != playerInput.actions)
-                return false;
-
-            isSuspended = true;
-            SuspendGeneralActions();
-            playerInput.SwitchCurrentActionMap(modeActions.name);
+            if (RigSuspended || modeActions.asset != playerInput.actions) return false;
+            SetRigSuspended(true);
+            playerInput.currentActionMap = modeActions;
             return true;
         }
 
         internal void Restore()
         {
-            if (!isSuspended) return;
-            isSuspended = false;
-            playerInput.SwitchCurrentActionMap(GeneralActions.name);
+            var current = playerInput.currentActionMap;
+            if (current == null || current == GeneralActions) return;
 
-            for (int i = 0; i < behaviours.Length; i++)
-                if (behaviours[i] != null)
-                    behaviours[i].enabled = behaviourWasEnabled[i];
-            for (int i = 0; i < interactorObjects.Length; i++)
-                interactorObjects[i]?.SetActive(interactorWasActive[i]);
+            playerInput.currentActionMap = GeneralActions;
+            if (pausedActions == null) SetRigSuspended(false);
+            else
+            {
+                tutorialSuspendedRig = true;
+                PauseCurrentMap();
+            }
         }
 
-        private void SuspendGeneralActions()
+        internal void PauseForTutorial()
         {
-            for (int i = 0; i < interactorObjects.Length; i++)
-                interactorWasActive[i] = interactorObjects[i].activeSelf;
-            for (int i = 0; i < behaviours.Length; i++)
-                behaviourWasEnabled[i] = behaviours[i].enabled;
+            if (!isActiveAndEnabled || pausedActions != null) return;
+            tutorialSuspendedRig = !RigSuspended;
+            PauseCurrentMap();
+        }
 
-            foreach (var behaviour in behaviours)
-                behaviour.enabled = false;
-            foreach (var interactor in interactorObjects)
-                interactor.SetActive(false);
+        private void PauseCurrentMap()
+        {
+            var map = playerInput.currentActionMap;
+            pausedActions = map == null ? System.Array.Empty<InputAction>()
+                : map.actions.Where(action => action.enabled).ToArray();
+            SetRigSuspended(true);
+            map?.Disable();
+        }
+
+        internal void ResumeAfterTutorial()
+        {
+            if (pausedActions == null) return;
+            if (tutorialSuspendedRig) SetRigSuspended(false);
+            if (playerInput.inputIsActive)
+                foreach (var action in pausedActions) action.Enable();
+            pausedActions = null;
+        }
+
+        private void SetRigSuspended(bool suspended)
+        {
+            if (suspended == RigSuspended) return;
+            if (suspended)
+            {
+                interactors = xrOrigin.GetComponentsInChildren<XRBaseInteractor>(true)
+                    .Select(interactor => interactor.gameObject).Distinct()
+                    .Select(target => (target, target.activeSelf)).ToArray();
+                behaviours = xrOrigin.GetComponentsInChildren<ControllerInputActionManager>(true).Cast<Behaviour>()
+                    .Concat(xrOrigin.GetComponentsInChildren<LocomotionProvider>(true))
+                    .Select(target => (target, target.enabled)).ToArray();
+            }
+
+            foreach (var (target, wasEnabled) in behaviours)
+                if (target) target.enabled = !suspended && wasEnabled;
+            foreach (var (target, wasActive) in interactors)
+                if (target) target.SetActive(!suspended && wasActive);
+
+            if (!suspended)
+            {
+                interactors = null;
+                behaviours = null;
+            }
         }
     }
 }

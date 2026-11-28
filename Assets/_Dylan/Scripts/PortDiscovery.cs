@@ -9,6 +9,7 @@ namespace Dylan
         private static readonly HashSet<(string Scene, int Number)> discoveredPorts = new();
 
         [SerializeField] private BoxCollider boatHull;
+        [SerializeField] private SailingEvents sailingEvents;
 
         private (string Scene, int Number) portId;
 
@@ -21,7 +22,8 @@ namespace Dylan
 
         void OnTriggerEnter(Collider other)
         {
-            if (other == boatHull && portId.Number > 0) discoveredPorts.Add(portId);
+            if (other == boatHull && portId.Number > 0 && discoveredPorts.Add(portId))
+                sailingEvents.OnPortDiscovered.Invoke(this);
         }
     }
 }

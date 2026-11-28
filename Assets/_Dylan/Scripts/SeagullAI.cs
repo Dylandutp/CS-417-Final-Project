@@ -82,6 +82,13 @@ namespace Dylan {
             }
         }
 
+        internal void ChaseDish(Transform dish, Resource food)
+        {
+            target = dish;
+            resource = food;
+            ChangeState(SeagullState.Chasing);
+        }
+
         void CheckTarget()
         {
             if (currentState == SeagullState.Escaping) return;

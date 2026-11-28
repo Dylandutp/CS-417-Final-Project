@@ -430,6 +430,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 456200001}
   - {fileID: 2105201657}
   - {fileID: 1369297726}
   - {fileID: 1801110001}
@@ -1949,6 +1950,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 168f9285c1417954aa8ee20d52294cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.SteeringController
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   helm: {fileID: 1640146490}
   throttle: {fileID: 1640146491}
   steeringHUD: {fileID: 1392654588}
@@ -1962,6 +1964,7 @@ MonoBehaviour:
   rightController: {fileID: 171411385}
   leftVisual: {fileID: 171411384}
   rightVisual: {fileID: 171411383}
+  tutorials: {fileID: 456200002}
 --- !u!114 &1640146490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2435,6 +2438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a17cd370681431eb394c7f26d94e650, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.SeagullSpawner
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   cookingEvents: {fileID: 11400000, guid: 5584e3efe6dc423fbed162226b1367cf, type: 2}
   seagullPrefab: {fileID: 7162548294994804298, guid: ce40033bc36fda440963fc1edc527e34, type: 3}
   spawnPoints:
@@ -2889,6 +2893,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c504b3527fef32347926f47324f29668, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.MapTable
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   xrControls: {fileID: 2143052512}
   autopilot: {fileID: 915536197}
   mapHUD: {fileID: 197633061}
@@ -3438,6 +3443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   boatHull: {fileID: 915536199}
 --- !u!136 &803531933
 CapsuleCollider:
@@ -3474,6 +3480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   boatHull: {fileID: 915536199}
 --- !u!136 &859734829
 CapsuleCollider:
@@ -3510,6 +3517,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   boatHull: {fileID: 915536199}
 --- !u!136 &1743984885
 CapsuleCollider:
@@ -3546,7 +3554,226 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   boatHull: {fileID: 915536199}
+--- !u!1 &456200000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 456200001}
+  - component: {fileID: 456200002}
+  - component: {fileID: 456200003}
+  - component: {fileID: 456200004}
+  - component: {fileID: 456200005}
+  - component: {fileID: 456200006}
+  m_Layer: 0
+  m_Name: Tutorials
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &456200001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 242851315}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &456200002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b2070020eb94c908f958cb2913b978a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.TutorialDirector
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  steering: {fileID: 1640146486}
+  map: {fileID: 1810349933}
+  xrControls: {fileID: 2143052512}
+  seagullSpawner: {fileID: 1801110012}
+  head: {fileID: 2021291097}
+  approach: {fileID: 456200003}
+  steeringTutorial: {fileID: 456200004}
+  mapTutorial: {fileID: 456200005}
+  seagullTutorial: {fileID: 456200006}
+  notification:
+    diagram: {fileID: 16200001, guid: 35bc9d8c16944e89ae35e9329ea54e62, type: 3}
+    confirmIcon: {fileID: 0}
+    dismissIcon: {fileID: 2800000, guid: 3b50bde412267034f80aa85c4e7e8df8, type: 3}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  aimMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+--- !u!114 &456200003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  xrControls: {fileID: 2143052512}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  title: On Deck
+  message: 'Aim either controller at the wheel and squeeze its trigger to take the helm. Use the same gesture on the chart table to open your map.'
+  pages: []
+  id: dylan.tutorial.approach
+  showDistance: 3
+  requireConfirm: 1
+  pauseGame: 1
+  iconLayout:
+    diagram: {fileID: 16200001, guid: 1c469cb659f340bda4513a98c5e02a67, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+--- !u!114 &456200004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  xrControls: {fileID: 2143052512}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  title: Steer the Ship
+  message: 'Steer like you’re driving a car, raising one controller as you lower the other. Push the left stick forward to speed up, or hold it back to slow down and reverse.'
+  pages: []
+  id: dylan.tutorial.helm
+  showDistance: 0
+  requireConfirm: 1
+  pauseGame: 1
+  iconLayout:
+    diagram: {fileID: 16200001, guid: c7f363e55a144acf9abc57a494cdc738, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+--- !u!114 &456200005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  xrControls: {fileID: 2143052512}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  title: Map
+  message: 'Sail near islands to unlock their ports, then use the right stick to highlight one on the map. Press A to sail there, or confirm your current destination again to stop.'
+  pages: []
+  id: dylan.tutorial.map
+  showDistance: 0
+  requireConfirm: 1
+  pauseGame: 1
+  iconLayout:
+    diagram: {fileID: 16200001, guid: 960de40cf3ec43b491f94632da450c41, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+--- !u!114 &456200006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  xrControls: {fileID: 2143052512}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  title: Protect Your Dish
+  message: 'Bump the gull before it reaches your dish to scare it off. If it steals the food, hit the fleeing gull three times to get your dish back.'
+  pages: []
+  id: dylan.tutorial.seagull
+  showDistance: 0
+  requireConfirm: 1
+  pauseGame: 1
+  iconLayout:
+    diagram: {fileID: 16200001, guid: 65b0639d9eb64ad889198707a2a224f5, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
