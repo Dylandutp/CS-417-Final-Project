@@ -16,27 +16,36 @@ namespace Dylan
 
         private NavMeshAgent agent;
         private Mode mode;
+        private NavMeshPath route;
+        private Vector3 brakingVelocity;
 
         public Transform ActivePort { get; private set; }
         internal bool IsAutopilot => mode != Mode.Manual;
+        internal bool IsManualSailing => mode == Mode.Manual && shipSpeed.Value != 0f;
 
-        void Awake() => agent = GetComponent<NavMeshAgent>();
+        void Awake()
+        {
+            agent = GetComponent<NavMeshAgent>();
+            agent.updateRotation = false;
+            route = new NavMeshPath();
+        }
 
         internal void SelectPort(PortDiscovery port)
         {
             if (!port.IsDiscovered) return;
 
-            Transform destination = port.transform;
-            if (destination == ActivePort)
+            if (port.transform == ActivePort)
             {
                 CancelAutopilot();
                 return;
             }
 
-            if (!agent.isOnNavMesh || !agent.SetDestination(destination.position)) return;
+            if (!agent.isOnNavMesh || !agent.CalculatePath(port.Berth.position, route)
+                || route.status != NavMeshPathStatus.PathComplete || !agent.SetPath(route)) return;
 
             mode = Mode.Navigating;
-            ActivePort = destination;
+            agent.updateRotation = true;
+            ActivePort = port.transform;
             shipSpeed.SetValue(0f);
         }
 
@@ -46,10 +55,11 @@ namespace Dylan
 
             if (agent.isOnNavMesh)
             {
-                Vector3 velocity = agent.velocity;
+                brakingVelocity = agent.velocity;
                 agent.ResetPath();
-                agent.velocity = velocity;
+                agent.velocity = Vector3.zero;
             }
+            agent.updateRotation = false;
             mode = Mode.Braking;
             ActivePort = null;
         }
@@ -68,10 +78,12 @@ namespace Dylan
                 return;
             }
 
-            bool stopped = agent.velocity.sqrMagnitude <= StoppedSpeed * StoppedSpeed;
             if (mode == Mode.Braking)
             {
-                if (stopped) ReleaseShip();
+                brakingVelocity = Vector3.MoveTowards(brakingVelocity, Vector3.zero,
+                    agent.acceleration * Time.deltaTime);
+                agent.Move(brakingVelocity * Time.deltaTime);
+                if (brakingVelocity == Vector3.zero) ReleaseShip();
                 return;
             }
 
@@ -82,7 +94,8 @@ namespace Dylan
                 return;
             }
 
-            if (stopped && agent.remainingDistance <= agent.stoppingDistance + 0.01f)
+            if (agent.velocity.sqrMagnitude <= StoppedSpeed * StoppedSpeed
+                && agent.remainingDistance <= agent.stoppingDistance + 0.01f)
                 ReleaseShip();
         }
 
@@ -98,6 +111,7 @@ namespace Dylan
                 agent.ResetPath();
                 agent.velocity = Vector3.zero;
             }
+            agent.updateRotation = false;
             mode = Mode.Manual;
             ActivePort = null;
         }

@@ -12,6 +12,7 @@ namespace Dylan
         [SerializeField] private HelmControl helm;
         [SerializeField] private ThrottleControl throttle;
         [SerializeField] private GameObject steeringHUD;
+        [SerializeField] private Sail[] sails = System.Array.Empty<Sail>();
         [SerializeField] private XRControls xrControls;
         [SerializeField] private MapTable mapTable;
         [SerializeField] private ShipAutopilot autopilot;
@@ -26,6 +27,13 @@ namespace Dylan
         [SerializeField] private TrackedPoseDriver rightController;
         [SerializeField] private Transform leftVisual;
         [SerializeField] private Transform rightVisual;
+
+        [System.Serializable]
+        private struct Sail
+        {
+            public GameObject lowered;
+            public GameObject raised;
+        }
 
         public enum Mode { General, Map, Steering, Autopiloting, HelmBraking }
 
@@ -141,21 +149,16 @@ namespace Dylan
         {
             if (!xrControls.SwitchActionMap(xrControls.HelmActions)) return;
 
-            var head = xrOrigin.Camera.transform;
-
-            // Teleport the player to the helm station and rotate them to face forward.
             xrOrigin.RotateAroundCameraUsingOriginUp(
-                Mathf.DeltaAngle(head.eulerAngles.y, station.eulerAngles.y)
+                Mathf.DeltaAngle(xrOrigin.Camera.transform.eulerAngles.y, station.eulerAngles.y)
             );
-            xrOrigin.Origin.transform.position +=
-                Vector3.ProjectOnPlane(station.position - head.position, Vector3.up) +
-                Vector3.up * steeringHeightOffset;
+            PlaceAtStation(steeringHeightOffset);
 
             helm.Begin(leftVisual, rightVisual);
             throttle.Begin();
             autopilot.CancelAutopilot();
             CurrentMode = autopilot.IsAutopilot ? Mode.HelmBraking : Mode.Steering;
-            steeringHUD.SetActive(true);
+            SetSteeringView(true);
             sailingEvents.OnStationEntered.Invoke(this, CurrentMode);
         }
 
@@ -164,11 +167,27 @@ namespace Dylan
             if (CurrentMode is not (Mode.Steering or Mode.HelmBraking)) return;
 
             CurrentMode = DefaultMode;
-            steeringHUD.SetActive(false);
+            SetSteeringView(false);
             helm.End();
-            xrOrigin.Origin.transform.position -= Vector3.up * steeringHeightOffset;
-
+            PlaceAtStation(0f);
             xrControls.Restore();
+        }
+
+        private void SetSteeringView(bool steering)
+        {
+            steeringHUD.SetActive(steering);
+            foreach (var sail in sails)
+            {
+                sail.lowered.SetActive(!steering);
+                sail.raised.SetActive(steering);
+            }
+        }
+
+        private void PlaceAtStation(float heightOffset)
+        {
+            float height = xrOrigin.CameraInOriginSpaceHeight + heightOffset;
+            xrOrigin.MoveCameraToWorldLocation(station.position + station.up * height);
+            Physics.SyncTransforms();
         }
     }
 }

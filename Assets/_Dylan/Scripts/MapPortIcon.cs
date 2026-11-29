@@ -11,5 +11,11 @@ namespace Dylan
         internal SpriteRenderer Sprite => sprite;
         internal SpriteRenderer SelectionOutline => selectionOutline;
         internal SpriteRenderer DestinationOutline => destinationOutline;
+
+        private Vector3 initialScale;
+
+        void Awake() => initialScale = transform.localScale;
+
+        internal void SetZoom(float ratio) => transform.localScale = initialScale * ratio;
     }
 }

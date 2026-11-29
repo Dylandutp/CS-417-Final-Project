@@ -2996,7 +2996,7 @@ MonoBehaviour:
   minimumHeight: 12
   maximumHeight: 45
   zoomSpeed: 14
-  panSpeed: 9
+  panSpeed: 18
 --- !u!1001 &1916591533
 PrefabInstance:
   m_ObjectHideFlags: 0

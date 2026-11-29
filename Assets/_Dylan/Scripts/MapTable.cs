@@ -26,7 +26,7 @@ namespace Dylan
         [SerializeField, Min(1f)] private float minimumHeight = 12f;
         [SerializeField, Min(1f)] private float maximumHeight = 45f;
         [SerializeField, Min(0f)] private float zoomSpeed = 14f;
-        [SerializeField, Min(0f)] private float panSpeed = 9f;
+        [SerializeField, Min(0f)] private float panSpeed = 18f;
 
         [Serializable]
         private struct PortLabel
@@ -115,16 +115,11 @@ namespace Dylan
         internal void Open()
         {
             selectedPort = -1;
-            stickReady = false;
+            stickReady = selectPort.ReadValue<Vector2>().magnitude <= StickRelease;
             openingHeadHeight = playerHead.position.y;
             height = Mathf.Clamp(startingHeight, minimumHeight, maximumHeight);
+            mapCamera.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
             UpdateView(playerHead.position);
-            foreach (var port in portLabels)
-                if (port.Anchor == autopilot.ActivePort)
-                {
-                    RevealPort(port.icon.DestinationOutline);
-                    break;
-                }
 
             mapCamera.enabled = true;
             mapHUD.SetActive(true);
@@ -141,42 +136,32 @@ namespace Dylan
         {
             position.y = openingHeadHeight + height;
             mapCamera.transform.position = position;
-            mapCamera.orthographicSize = startingSize * height / startingHeight;
+            float ratio = height / startingHeight;
+            mapCamera.orthographicSize = startingSize * ratio;
+            foreach (var port in portLabels) port.icon.SetZoom(ratio);
         }
 
         private void UpdatePortSelection()
         {
-            Vector2 direction = selectPort.ReadValue<Vector2>();
-            float strength = direction.sqrMagnitude;
-            if (strength <= StickRelease * StickRelease)
-                stickReady = true;
-            if (!stickReady || strength < StickPress * StickPress) return;
+            Vector2 stick = selectPort.ReadValue<Vector2>();
+            float strength = stick.magnitude;
+            if (strength <= StickRelease) stickReady = true;
+            if (!stickReady || strength < StickPress) return;
             stickReady = false;
 
-            Vector2 origin = selectedPort < 0
-                ? mapViewport.rect.center
-                : ToMapPoint(portLabels[selectedPort].icon.Sprite.bounds.center);
-            float bestAngle = 90f;
-            float bestDistance = float.PositiveInfinity;
-            int nextPort = -1;
-            for (int i = 0; i < portLabels.Length; i++)
+            float axis = Mathf.Abs(stick.x) >= Mathf.Abs(stick.y) ? stick.x : -stick.y;
+            int step = axis > 0f ? 1 : -1;
+            int count = portLabels.Length;
+            int index = selectedPort < 0 && step < 0 ? 0 : selectedPort;
+            for (int i = 0; i < count; i++)
             {
-                if (!portLabels[i].discovery.IsDiscovered) continue;
-
-                Vector2 offset = ToMapPoint(portLabels[i].icon.Sprite.bounds.center) - origin;
-                float distance = offset.sqrMagnitude;
-                float angle = Vector2.Angle(offset, direction);
-                if (distance == 0f || angle >= 90f || angle > bestAngle ||
-                    (Mathf.Approximately(angle, bestAngle) && distance >= bestDistance)) continue;
-
-                bestAngle = angle;
-                bestDistance = distance;
-                nextPort = i;
+                index = (index + step + count) % count;
+                var port = portLabels[index];
+                if (!port.discovery.IsDiscovered) continue;
+                selectedPort = index;
+                RevealPort(port.icon.SelectionOutline);
+                return;
             }
-
-            if (nextPort < 0) return;
-            selectedPort = nextPort;
-            RevealPort(portLabels[selectedPort].icon.SelectionOutline);
         }
 
         private void RevealPort(SpriteRenderer icon)
@@ -223,7 +208,7 @@ namespace Dylan
                 bool selected = discovered && i == selectedPort;
                 bool destination = discovered && port.Anchor == activePort;
                 port.icon.Sprite.enabled = discovered;
-                port.icon.SelectionOutline.enabled = selected;
+                port.icon.SelectionOutline.enabled = selected && !destination;
                 port.icon.DestinationOutline.enabled = destination;
                 if (!discovered)
                 {
@@ -232,8 +217,8 @@ namespace Dylan
                     continue;
                 }
 
-                var sprite = selected ? port.icon.SelectionOutline
-                    : destination ? port.icon.DestinationOutline : port.icon.Sprite;
+                var sprite = destination ? port.icon.DestinationOutline
+                    : selected ? port.icon.SelectionOutline : port.icon.Sprite;
                 Rect icon = ProjectIcon(sprite);
                 Vector2 point = icon.center;
                 bool visible = area.Contains(point);
