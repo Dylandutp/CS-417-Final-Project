@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 264128118016305034}
   - component: {fileID: 6419907054609599958}
   - component: {fileID: 6281156343943315815}
+  - component: {fileID: 5336495220472211976}
   m_Layer: 2
   m_Name: Fire
-  m_TagString: Untagged
+  m_TagString: Fire
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47,6 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d243590ef9b4eb3bae79732508c90cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.Fire
+  burningEvents: {fileID: 11400000, guid: 4c5493099758444d9963367c3fb92448, type: 2}
   fireIntensity: {fileID: 11400000, guid: 1f956703ff044da7be9e7a48474e83e6, type: 2}
   intenseThreshold: 75
   growthPerSecond: 1
@@ -77,6 +79,33 @@ CapsuleCollider:
   m_Height: 0.52
   m_Direction: 1
   m_Center: {x: 0, y: 0.26, z: 0}
+--- !u!54 &5336495220472211976
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 264128118016003676}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &6920714931417255760
 PrefabInstance:
   m_ObjectHideFlags: 0

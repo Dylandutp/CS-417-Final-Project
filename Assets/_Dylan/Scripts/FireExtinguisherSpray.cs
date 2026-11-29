@@ -1,3 +1,4 @@
+using Shared;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -14,6 +15,8 @@ namespace Dylan
         [SerializeField] private ParticleSystem pressureJet;
         [SerializeField] private ParticleSystem powderCloud;
         [SerializeField] private RectTransform holdPrompt;
+        [SerializeField] private BurningEvents burningEvents;
+        [SerializeField] private MeshRenderer fireOutline;
 
         private XRGrabInteractable grab;
         private Camera viewCamera;
@@ -33,6 +36,7 @@ namespace Dylan
             Application.onBeforeRender += FollowCamera;
             grab.selectEntered.AddListener(OnSelectionChanged);
             grab.selectExited.AddListener(OnSelectionChanged);
+            burningEvents.OnFireStateChanged += RefreshOutline;
             RefreshHeldState();
         }
 
@@ -41,6 +45,7 @@ namespace Dylan
             Application.onBeforeRender -= FollowCamera;
             grab.selectEntered.RemoveListener(OnSelectionChanged);
             grab.selectExited.RemoveListener(OnSelectionChanged);
+            burningEvents.OnFireStateChanged -= RefreshOutline;
             SetHeldByHand(false);
         }
 
@@ -81,11 +86,14 @@ namespace Dylan
         private void SetHeldByHand(bool held)
         {
             heldByHand = held;
+            RefreshOutline(burningEvents.HasFire);
             viewCamera = held ? Camera.main : null;
             FollowCamera();
             holdPrompt.gameObject.SetActive(viewCamera != null);
             if (!held) Spray(false);
         }
+
+        private void RefreshOutline(bool hasFire) => fireOutline.enabled = hasFire && !heldByHand;
 
         private void Spray(bool active)
         {

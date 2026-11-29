@@ -6,6 +6,7 @@ namespace Dylan
 {
     public class Fire : MonoBehaviour
     {
+        [SerializeField] private BurningEvents burningEvents;
         [SerializeField] private Stat fireIntensity;
         [SerializeField, Range(0f, 100f)] private float intenseThreshold = 75f;
         [SerializeField, Min(0f)] private float growthPerSecond = 1f;
@@ -30,18 +31,21 @@ namespace Dylan
 
         private void OnEnable()
         {
-            burning.Add(this);
-            RegistryVersion++;
             Intensity.OnStatChanged += ApplyIntensity;
             ApplyIntensity(Intensity.Value);
+
+            burning.Add(this);
+            RegistryVersion++;
+            burningEvents.AddFire();
         }
 
         private void OnDisable()
         {
             touchingPowder = false;
             Intensity.OnStatChanged -= ApplyIntensity;
-            burning.Remove(this);
+            if (!burning.Remove(this)) return;
             RegistryVersion++;
+            burningEvents.RemoveFire();
         }
 
         private void OnDestroy() => Destroy(Intensity);
