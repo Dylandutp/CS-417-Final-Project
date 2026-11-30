@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace _Sharyq
 {
@@ -13,11 +14,15 @@ namespace _Sharyq
         [SerializeField] private float waterLevel = -6f;
 
         private Rigidbody rb;
+        private BaitInteractor interactor;
         private float lockedDistance;
+
+        public bool CanFishAttach = false;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
+            interactor = GetComponent<BaitInteractor>();
         }
 
         private void FixedUpdate()
@@ -30,6 +35,10 @@ namespace _Sharyq
             }
 
             LockToSurface();
+            if (interactor.hasSelection)
+            {
+                CanFishAttach = true;
+            }
         }
 
         private void EnterWater()
