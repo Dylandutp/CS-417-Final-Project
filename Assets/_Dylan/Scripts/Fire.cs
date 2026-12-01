@@ -37,6 +37,9 @@ namespace Dylan
             burning.Add(this);
             RegistryVersion++;
             burningEvents.AddFire();
+
+            if (burningEvents.Count >= 10)
+                SailingAchievements.Complete(SailingAchievements.FireFireFire);
         }
 
         private void OnDisable()
@@ -68,6 +71,7 @@ namespace Dylan
             {
                 gameObject.SetActive(false);
                 Destroy(gameObject);
+                SailingAchievements.Complete(SailingAchievements.FirstResponder);
                 return;
             }
             bool intense = value > intenseThreshold;

@@ -140,10 +140,11 @@ namespace Dylan {
                 Destroy(gameObject);
         }
 
-        void DropResource()
+        private bool TryDropResource()
         {
-            if (resource != null && resource.Prefab != null)
-                Instantiate(resource.Prefab, transform.position, transform.rotation);
+            if (resource == null || resource.Prefab == null) return false;
+
+            return Instantiate(resource.Prefab, transform.position, transform.rotation).activeInHierarchy;
         }
 
         void OnTriggerEnter(Collider other) {
@@ -152,18 +153,24 @@ namespace Dylan {
                 case SeagullState.Circling:
                     ChangeState(SeagullState.Escaping);
                     break;
-                case SeagullState.Chasing: 
-                    if (other.CompareTag("Dish")) {
+                case SeagullState.Chasing:
+                    bool hitDish = other.CompareTag("Dish");
+                    if (hitDish && target != null)
+                    {
                         Destroy(target.gameObject);
                         hasResource = true;
                     }
                     ChangeState(SeagullState.Escaping);
+                    if (!hitDish) SailingAchievements.Complete(SailingAchievements.DishDefender);
                     break;
                 case SeagullState.Escaping:
-                    hp -= 1;
-                    if (Hp > 0) break;
-                    if (hasResource) DropResource();
+                    if (hp <= 0) break;
+                    hp--;
+                    if (hp > 0) break;
+                    bool recoveredDish = hasResource && TryDropResource();
                     Destroy(gameObject);
+                    SailingAchievements.Complete(SailingAchievements.GullDown);
+                    if (recoveredDish) SailingAchievements.Complete(SailingAchievements.DishDefender);
                     break;
             }
         }
