@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-namespace _Sharyq.BucketBuddy
+namespace _Sharyq
 {
     [RequireComponent(typeof(XRGrabInteractable))]
     public class BucketBuddy : MonoBehaviour
