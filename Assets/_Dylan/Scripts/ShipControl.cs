@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Dylan
 {
@@ -9,15 +10,29 @@ namespace Dylan
         [SerializeField, Min(0f)] private float turnRate = 30f;
         [SerializeField, Min(0f)] private float fullSpeed = 2f;
 
+        private ShipAutopilot autopilot;
+        private NavMeshAgent agent;
+
+        void Awake()
+        {
+            autopilot = GetComponent<ShipAutopilot>();
+            agent = GetComponent<NavMeshAgent>();
+        }
+
         void LateUpdate()
         {
-            if (helm.IsSteering)
+            if (autopilot.IsAutopilot) return;
+            if (helm.CurrentMode is SteeringController.Mode.Steering or SteeringController.Mode.HelmBraking)
                 transform.Rotate(
                     Vector3.up, helm.SteeringInput * turnRate * Time.deltaTime, Space.World
                 );
 
             float speed = fullSpeed * helm.SpeedPercent / 100f;
-            transform.position += transform.forward * speed * Time.deltaTime;
+            if (speed == 0f || !agent.isOnNavMesh) return;
+            Vector3 movement = transform.forward * (speed * Time.deltaTime);
+            if (agent.Raycast(agent.nextPosition + movement, out var edge))
+                movement = Vector3.ClampMagnitude(movement, edge.distance);
+            agent.Move(movement);
         }
     }
 }
