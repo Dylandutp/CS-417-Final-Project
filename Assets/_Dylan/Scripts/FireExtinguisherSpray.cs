@@ -18,6 +18,7 @@ namespace Dylan
         [SerializeField] private RectTransform holdPrompt;
         [SerializeField] private BurningEvents burningEvents;
         [SerializeField] private MeshRenderer fireOutline;
+        [SerializeField] private Renderer fireArrow;
 
         private XRGrabInteractable grab;
         private Camera viewCamera;
@@ -30,6 +31,7 @@ namespace Dylan
         void Awake()
         {
             grab = GetComponent<XRGrabInteractable>();
+            fireArrow.localBounds = new Bounds(Vector3.zero, Vector3.one);
             promptPosition = holdPrompt.localPosition;
             promptRotation = holdPrompt.localRotation;
         }
@@ -39,7 +41,7 @@ namespace Dylan
             Application.onBeforeRender += FollowCamera;
             grab.selectEntered.AddListener(OnSelectionChanged);
             grab.selectExited.AddListener(OnSelectionChanged);
-            burningEvents.OnFireStateChanged += RefreshOutline;
+            burningEvents.OnFireStateChanged += RefreshFireGuidance;
             RefreshHeldState();
         }
 
@@ -48,7 +50,7 @@ namespace Dylan
             Application.onBeforeRender -= FollowCamera;
             grab.selectEntered.RemoveListener(OnSelectionChanged);
             grab.selectExited.RemoveListener(OnSelectionChanged);
-            burningEvents.OnFireStateChanged -= RefreshOutline;
+            burningEvents.OnFireStateChanged -= RefreshFireGuidance;
             SetHeldByHand(false);
         }
 
@@ -90,7 +92,7 @@ namespace Dylan
         {
             bool pickedUp = held && !heldByHand;
             heldByHand = held;
-            RefreshOutline(burningEvents.HasFire);
+            RefreshFireGuidance(burningEvents.HasFire);
             viewCamera = held ? Camera.main : null;
             FollowCamera();
             holdPrompt.gameObject.SetActive(viewCamera != null);
@@ -98,7 +100,8 @@ namespace Dylan
             if (pickedUp) PickedUpByHand?.Invoke();
         }
 
-        private void RefreshOutline(bool hasFire) => fireOutline.enabled = hasFire && !heldByHand;
+        private void RefreshFireGuidance(bool hasFire) =>
+            fireOutline.enabled = fireArrow.enabled = hasFire && !heldByHand;
 
         private void Spray(bool active)
         {
