@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace _Sharyq.BucketBuddy
@@ -8,6 +8,7 @@ namespace _Sharyq.BucketBuddy
     [RequireComponent(typeof(XRGrabInteractable))]
     public class BucketBuddy : MonoBehaviour
     {
+        public UnityEvent<float> OnFishCaught;
         [Header("Settings")]
         [SerializeField]
         private float timeBetweenSpawns = 15f;
@@ -110,6 +111,7 @@ namespace _Sharyq.BucketBuddy
         private void CatchFish()
         {
             resourceAmounts.Add(GetRandomFish(), 1);
+            OnFishCaught.Invoke(GetTotalFish()/10);
         }
 
         private bool CanCatchFish()
