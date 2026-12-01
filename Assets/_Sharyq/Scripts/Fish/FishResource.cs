@@ -4,48 +4,28 @@ namespace _Sharyq
 {
     public class FishResource : MonoBehaviour
     {
-        public enum FishingCatch
-        {
-            Salmon,
-            Tuna,
-            Flounder,
-            Crab,
-            Shrimp,
-            Scallop,
-            Seaweed,
-            Secret
-        }
-        
-        public enum Rarity
-        {
-            Basic,
-            Uncommon,
-            Rare,
-            Perfect
-        }
-        
-        public FishingCatch FishType { get; private set; }
+        public FishType FishType { get; private set; }
         public Rarity RareType { get; set; }
 
         public string GetResource()
         {
             switch (FishType)
             {
-                case FishingCatch.Salmon:
+                case FishType.Salmon:
                     return "Salmon";
-                case FishingCatch.Tuna:
+                case FishType.Tuna:
                     return "Tuna";
-                case FishingCatch.Flounder:
+                case FishType.Flounder:
                     return "Flounder";
-                case FishingCatch.Crab:
+                case FishType.Crab:
                     return "Crab";
-                case FishingCatch.Shrimp:
+                case FishType.Shrimp:
                     return "Shrimp";
-                case FishingCatch.Scallop:
+                case FishType.Scallop:
                     return "Scallop";
-                case FishingCatch.Seaweed:
+                case FishType.Seaweed:
                     return "Seaweed";
-                case FishingCatch.Secret:
+                case FishType.Secret:
                     return "Secret";
                 default:
                     return "Unknown";

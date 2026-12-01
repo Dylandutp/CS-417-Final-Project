@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Events;
 using Shared;
@@ -7,7 +6,7 @@ namespace _Sharyq
 {
     public class FishBucket : MonoBehaviour
     {
-        public UnityEvent onDeposit;
+        public UnityEvent<float> onDeposit;
         
         [SerializeField]
         private int maxAmount = 10;
@@ -24,7 +23,7 @@ namespace _Sharyq
             amountInBucket += fish.GetAmount();
             if (amountInBucket > maxAmount)
                 amountInBucket = maxAmount;
-            onDeposit.Invoke();
+            onDeposit.Invoke(amountInBucket/10);
             Destroy(fish.gameObject);
         }
     }
