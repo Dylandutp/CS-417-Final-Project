@@ -74,6 +74,10 @@ MonoBehaviour:
     description: Sail 5 km in one session.
     requiredAchievementsNames: []
     achieved: 0
+  - name: Island Explorer
+    description: Discover every island.
+    requiredAchievementsNames: []
+    achieved: 0
   onAchieved:
     m_PersistentCalls:
       m_Calls: []

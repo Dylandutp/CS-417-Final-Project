@@ -1,3 +1,4 @@
+using System;
 using Shared;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,6 +24,8 @@ namespace Dylan
         private Vector3 promptPosition;
         private Quaternion promptRotation;
         private bool heldByHand;
+
+        internal event Action PickedUpByHand;
 
         void Awake()
         {
@@ -51,7 +54,7 @@ namespace Dylan
 
         void Update()
         {
-            Spray(heldByHand &&
+            Spray(heldByHand && Time.timeScale > 0f &&
                 (leftActivate.action.IsPressed() || rightActivate.action.IsPressed()));
         }
 
@@ -85,12 +88,14 @@ namespace Dylan
 
         private void SetHeldByHand(bool held)
         {
+            bool pickedUp = held && !heldByHand;
             heldByHand = held;
             RefreshOutline(burningEvents.HasFire);
             viewCamera = held ? Camera.main : null;
             FollowCamera();
             holdPrompt.gameObject.SetActive(viewCamera != null);
             if (!held) Spray(false);
+            if (pickedUp) PickedUpByHand?.Invoke();
         }
 
         private void RefreshOutline(bool hasFire) => fireOutline.enabled = hasFire && !heldByHand;

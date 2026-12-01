@@ -361,7 +361,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8629290159301335372, guid: 9f964ded77d500b4fb975188256d2489, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1857385588}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9f964ded77d500b4fb975188256d2489, type: 3}
 --- !u!1 &197633061 stripped
@@ -453,6 +456,7 @@ Transform:
   - {fileID: 473874859}
   - {fileID: 473874861}
   - {fileID: 4357482104127519253}
+  - {fileID: 638428072}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &264859841
@@ -500,6 +504,8 @@ GameObject:
   - component: {fileID: 456200004}
   - component: {fileID: 456200005}
   - component: {fileID: 456200006}
+  - component: {fileID: 456200008}
+  - component: {fileID: 456200007}
   m_Layer: 0
   m_Name: Tutorials
   m_TagString: Untagged
@@ -695,6 +701,60 @@ MonoBehaviour:
   offset: {x: 0, y: 0.025, z: 1.24}
   iconLayout:
     diagram: {fileID: 16200001, guid: 65b0639d9eb64ad889198707a2a224f5, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  xrControls: {fileID: 2143052512}
+--- !u!114 &456200007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4155fc8683034026affb2dd4a8a3d884, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.FireExtinguisherTutorial
+  extinguisher: {fileID: 510678911}
+  director: {fileID: 456200002}
+  tutorial: {fileID: 456200008}
+--- !u!114 &456200008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  id: dylan.tutorial.fire-extinguisher
+  title: Fire Extinguisher
+  message: Aim at the base of the flames. Hold either trigger to spray until the
+    fire goes out.
+  pages: []
+  showDistance: 0
+  requireConfirm: 1
+  pauseGame: 1
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  iconLayout:
+    diagram: {fileID: 16700001, guid: 556e18854c414168a2945facbd426563, type: 3}
     confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
     dismissIcon: {fileID: 0}
     imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
@@ -921,6 +981,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1e5ca6c45741ac242899b5e7dec598a7, type: 3}
+--- !u!114 &510678911 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6424850936450027603, guid: 1e5ca6c45741ac242899b5e7dec598a7, type: 3}
+  m_PrefabInstance: {fileID: 510678910}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66628de8e8454c84da83f8b2b82ab9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.FireExtinguisherSpray
 --- !u!1001 &577770143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -985,6 +1056,53 @@ Transform:
   - {fileID: 1584982626}
   m_Father: {fileID: 1640146485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &638428071
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 638428072}
+  - component: {fileID: 638428073}
+  m_Layer: 0
+  m_Name: Island Discovery
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &638428072
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 638428071}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 242851315}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &638428073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 638428071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6be2ba5918844873861caebe4cbe761e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.IslandDiscovery
+  mapTable: {fileID: 1810349933}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  progress: {fileID: 11400000, guid: 38a2d95bada64405a8b293f8514ca836, type: 2}
 --- !u!1 &737002304
 GameObject:
   m_ObjectHideFlags: 0
@@ -1020,6 +1138,158 @@ Transform:
   - {fileID: 1743984884}
   m_Father: {fileID: 242851315}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &768660330
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 768660331}
+  - component: {fileID: 768660334}
+  - component: {fileID: 768660333}
+  - component: {fileID: 768660332}
+  m_Layer: 5
+  m_Name: Count
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &768660331
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768660330}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1857385588}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -20, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &768660332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768660330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3ce3ecbf6144bcb811597386e2278ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.IslandProgressDisplay
+  progress: {fileID: 11400000, guid: 38a2d95bada64405a8b293f8514ca836, type: 2}
+  label: {fileID: 768660333}
+--- !u!114 &768660333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768660330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'Islands discovered: 0/4'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 0.95, b: 0.84, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &768660334
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768660330}
+  m_CullTransparentMesh: 1
 --- !u!1 &803531931
 GameObject:
   m_ObjectHideFlags: 0
@@ -3615,6 +3885,82 @@ MonoBehaviour:
   maximumHeight: 45
   zoomSpeed: 14
   panSpeed: 18
+--- !u!1 &1857385587
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1857385588}
+  - component: {fileID: 1857385590}
+  - component: {fileID: 1857385589}
+  m_Layer: 5
+  m_Name: Island Progress
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1857385588
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1857385587}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.000059604645}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 768660331}
+  m_Father: {fileID: 197633062}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 335.99994}
+  m_SizeDelta: {x: 396, y: 40}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1857385589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1857385587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+  m_Color: {r: 0.11, g: 0.065, b: 0.04, a: 0.97}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1857385590
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1857385587}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1916591533
 PrefabInstance:
   m_ObjectHideFlags: 0

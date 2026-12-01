@@ -54,6 +54,7 @@ namespace Dylan
         private bool stickReady;
 
         internal bool CloseRequested => close.triggered;
+        internal int PortCount => portLabels.Length;
 
         void Awake()
         {

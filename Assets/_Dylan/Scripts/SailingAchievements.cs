@@ -10,6 +10,7 @@ namespace Dylan
         internal const string GullDown = "Gull Down";
         internal const string FirstResponder = "First Responder";
         internal const string FireFireFire = "Fire, Fire, Fire";
+        internal const string IslandExplorer = "Island Explorer";
 
         private static readonly (double Meters, string Name)[] milestones =
         {
