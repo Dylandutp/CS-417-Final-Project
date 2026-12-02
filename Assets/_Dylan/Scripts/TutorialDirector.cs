@@ -126,6 +126,7 @@ namespace Dylan
             aimLine.enabled = false;
             if (activeTutorial != null)
             {
+                if (xrControls.IsShooting && !GraphicalTutorialPanel.ModalOpen) return false;
                 var panel = activeTutorial.Panel;
                 bool checkAim = xrControls.RigSuspended || leftClick || rightClick;
                 return (checkAim && HandleAim(panel, leftAim, rightAim, leftClick, rightClick))
@@ -177,7 +178,8 @@ namespace Dylan
                     onClosed: NotificationClosed);
             }
 
-            return HandleAim(activeNotification, leftAim, rightAim, leftClick, rightClick);
+            return !xrControls.IsShooting &&
+                HandleAim(activeNotification, leftAim, rightAim, leftClick, rightClick);
         }
 
         private void NotificationClosed(GraphicalTutorialPanel.CloseReason reason)

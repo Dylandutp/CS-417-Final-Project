@@ -69,7 +69,11 @@ namespace Dylan
 
         void Update()
         {
-            if (tutorials.UpdateInput(leftRay.castOrigin, rightRay.castOrigin)) return;
+            if (tutorials.UpdateInput(leftRay.castOrigin, rightRay.castOrigin))
+            {
+                xrControls.ConsumeInput();
+                return;
+            }
 
             switch (CurrentMode)
             {
@@ -115,19 +119,8 @@ namespace Dylan
 
         // Press Trigger while pointing the target.
         private bool TriggerHits(Transform target) =>
-            (leftTrigger.triggered && HitsTarget(leftRay, target))
-            || (rightTrigger.triggered && HitsTarget(rightRay, target));
-
-        // Check if the raycast hits the target.
-        private static bool HitsTarget(CurveInteractionCaster caster, Transform target)
-        {
-            if (!caster.isActiveAndEnabled) return false;
-
-            Transform origin = caster.effectiveCastOrigin;
-            return Physics.Raycast(origin.position, origin.forward, out var hit, caster.castDistance,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
-                && hit.collider.transform.IsChildOf(target);
-        }
+            (leftTrigger.triggered && XRControls.HitsTarget(leftRay, target))
+            || (rightTrigger.triggered && XRControls.HitsTarget(rightRay, target));
 
         private void EnterMap()
         {
