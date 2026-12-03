@@ -77,7 +77,7 @@ namespace Dylan
         void OnDisable()
         {
             sailingEvents.OnPortDiscovered.RemoveListener(NotifyPortUnlock);
-            Close();
+            if (mapCamera && mapHUD) Close();
         }
 
         private void NotifyPortUnlock(PortDiscovery discovery)
