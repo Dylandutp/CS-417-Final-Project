@@ -34,6 +34,7 @@ namespace Dylan
 
             Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
             var gull = Instantiate(seagullPrefab, point.position, point.rotation, transform.parent);
+            gull.GetComponent<AudioSource>().Play();
             gull.ChaseDish(plate);
             sailingEvents.OnChaseStarted.Invoke(this);
         }
