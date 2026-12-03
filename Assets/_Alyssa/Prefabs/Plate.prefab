@@ -46,6 +46,8 @@ GameObject:
   - component: {fileID: 8685613302472114423}
   - component: {fileID: 6457320100355959331}
   - component: {fileID: 1972581521034188438}
+  - component: {fileID: -550548852351554830}
+  - component: {fileID: 3047368077483148624}
   m_Layer: 0
   m_Name: Plate
   m_TagString: Untagged
@@ -67,6 +69,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3037393189814316898}
+  - {fileID: 5526943881368291620}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4720914455997409863
@@ -341,13 +344,79 @@ MonoBehaviour:
   - {fileID: 4619184815781540293}
   - {fileID: 2775182061599608452}
   rejectCooldown: 1
+  dishesResource: {fileID: 11400000, guid: 36932bffda430f749bde29f854be221b, type: 2}
   onItemPlated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3047368077483148624}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onWrongItem:
     m_PersistentCalls:
       m_Calls: []
+  onComplete:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -550548852351554830}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   cookingEvents: {fileID: 11400000, guid: 5584e3efe6dc423fbed162226b1367cf, type: 2}
+--- !u!114 &-550548852351554830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009095926568406694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 5526943881368291620}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08
+--- !u!114 &3047368077483148624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009095926568406694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 0.76708794, g: 0.9604103, b: 0.9622642, a: 1}
+  count: 10
+  speed: 0.8
+  size: 0.02
+  lifetime: 0.5
+  spread: 0.08
 --- !u!1 &1611077507513266739
 GameObject:
   m_ObjectHideFlags: 0
@@ -528,6 +597,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5932691849222338941}
   m_LocalEulerAnglesHint: {x: 60, y: 0, z: 0}
+--- !u!1 &2821933134841913367
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5526943881368291620}
+  m_Layer: 0
+  m_Name: Particle Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5526943881368291620
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2821933134841913367}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.248, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1673288434744560393}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3211548941094595374
 GameObject:
   m_ObjectHideFlags: 0

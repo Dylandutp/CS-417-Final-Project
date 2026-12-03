@@ -19,9 +19,11 @@ namespace Alyssa
         [Tooltip("Fallback for any category without a layout above")]
         public Transform[] slots;
         public float rejectCooldown = 1f;
+        public Resource dishesResource;
 
         public UnityEvent onItemPlated;
         public UnityEvent onWrongItem;
+        public UnityEvent onComplete;
         [SerializeField] private CookingEvents cookingEvents;
 
         PlateItem[] placed;
@@ -123,7 +125,12 @@ namespace Alyssa
                 : 0;
             bool nowComplete = required > 0 && filled >= required;
 
-            if (nowComplete && !complete && cookingEvents != null) cookingEvents.OnCompleted.Invoke();
+            if (nowComplete && !complete)
+            {
+                if (cookingEvents != null) cookingEvents.OnCompleted.Invoke();
+                if (dishesResource != null) dishesResource.Add(1f);
+                onComplete.Invoke();
+            }
             complete = nowComplete;
         }
 

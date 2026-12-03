@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 603610526609390310}
   - component: {fileID: 7400584329358713211}
   - component: {fileID: -8439106067410102281}
+  - component: {fileID: 7319950863560902619}
   m_Layer: 0
   m_Name: Tuna_Skinned
   m_TagString: Untagged
@@ -321,7 +322,19 @@ MonoBehaviour:
         m_CallState: 2
   onFinalCut:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7319950863560902619}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTooSlow:
     m_PersistentCalls:
       m_Calls: []
@@ -393,3 +406,22 @@ MonoBehaviour:
   onConfirmed:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7319950863560902619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4086494723864447334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08

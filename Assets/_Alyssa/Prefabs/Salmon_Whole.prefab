@@ -710,6 +710,7 @@ GameObject:
   - component: {fileID: 7283735937675741562}
   - component: {fileID: 5022934720799576636}
   - component: {fileID: 7130921378092101663}
+  - component: {fileID: -7862604769443338267}
   m_Layer: 0
   m_Name: Salmon_Whole
   m_TagString: Untagged
@@ -948,7 +949,19 @@ MonoBehaviour:
         m_CallState: 2
   onFinalCut:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -7862604769443338267}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTooSlow:
     m_PersistentCalls:
       m_Calls: []
@@ -1007,6 +1020,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3, y: 0.2, z: 0.8}
   m_Center: {x: 0, y: 0, z: -0.1}
+--- !u!114 &-7862604769443338267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3046879192643109350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08
 --- !u!1 &3798347440330100197
 GameObject:
   m_ObjectHideFlags: 0

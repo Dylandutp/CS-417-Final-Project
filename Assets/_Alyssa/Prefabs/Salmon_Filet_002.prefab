@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 8852368218251821021}
   - component: {fileID: 1567216396789183480}
   - component: {fileID: 4039674278896960978}
+  - component: {fileID: -991680421599287946}
   m_Layer: 0
   m_Name: Salmon_Filet_002
   m_TagString: Untagged
@@ -310,8 +311,8 @@ MonoBehaviour:
   onFinalCut:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1567216396789183480}
-        m_TargetAssemblyTypeName: Alyssa.SoundPlayer, Assembly-CSharp
+      - m_Target: {fileID: -991680421599287946}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -393,3 +394,22 @@ MonoBehaviour:
   onConfirmed:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-991680421599287946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2386830420685216375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08

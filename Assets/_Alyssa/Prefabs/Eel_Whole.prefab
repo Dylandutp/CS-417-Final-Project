@@ -471,6 +471,7 @@ GameObject:
   - component: {fileID: 2775356745160123112}
   - component: {fileID: 5126554466598059622}
   - component: {fileID: 8089410005087142298}
+  - component: {fileID: -4100182216989122869}
   m_Layer: 0
   m_Name: Eel_Whole
   m_TagString: Untagged
@@ -748,7 +749,19 @@ MonoBehaviour:
         m_CallState: 2
   onFinalCut:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -4100182216989122869}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTooSlow:
     m_PersistentCalls:
       m_Calls: []
@@ -765,6 +778,25 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   boardContacts: 0
+--- !u!114 &-4100182216989122869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7806691109185908323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08
 --- !u!1 &8609671472891487752
 GameObject:
   m_ObjectHideFlags: 0
