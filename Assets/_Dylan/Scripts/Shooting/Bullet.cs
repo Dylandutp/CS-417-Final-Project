@@ -4,7 +4,7 @@ namespace Dylan
 {
     public class Bullet : MonoBehaviour
     {
-        [SerializeField] private float speed = 8f;
+        [SerializeField] private float speed = 20f;
         [SerializeField] private float lifetime = 3f;
 
         private void Awake()

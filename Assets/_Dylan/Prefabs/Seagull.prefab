@@ -317,7 +317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.SeagullAI
   target: {fileID: 0}
   currentState: 0
-  flySpeed: 5
+  flySpeed: 2
   rotationSpeed: 180
   circleRadius: 5
   circleSpeed: 60

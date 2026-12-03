@@ -13,7 +13,7 @@ namespace Dylan {
         public SeagullState currentState = SeagullState.Circling;
 
         [Header("Flight")]
-        public float flySpeed = 5f;
+        public float flySpeed = 3f;
         public float rotationSpeed = 180f;
         private Vector3 FlightForward => -transform.forward;  // The seagull model faces local -Z.
         private float CurrentSpeed => currentState == SeagullState.Escaping
