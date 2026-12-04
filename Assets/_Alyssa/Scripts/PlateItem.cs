@@ -8,10 +8,12 @@ namespace Alyssa
     {
         public DishData dish;
 
+
         [HideInInspector] public bool plated;
 
         Component grab;
         PropertyInfo selected;
+        
 
         void Awake()
         {

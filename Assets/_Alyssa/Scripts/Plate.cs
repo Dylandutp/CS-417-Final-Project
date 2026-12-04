@@ -19,9 +19,11 @@ namespace Alyssa
         [Tooltip("Fallback for any category without a layout above")]
         public Transform[] slots;
         public float rejectCooldown = 1f;
+        public Resource dishesResource;
 
         public UnityEvent onItemPlated;
         public UnityEvent onWrongItem;
+        public UnityEvent onComplete;
         [SerializeField] private CookingEvents cookingEvents;
 
         PlateItem[] placed;
@@ -123,10 +125,15 @@ namespace Alyssa
                 : 0;
             bool nowComplete = required > 0 && filled >= required;
 
-            bool justCompleted = nowComplete && !complete && cookingEvents != null;
-            if (justCompleted) cookingEvents.OnCompleted.Invoke();
+            bool justCompleted = nowComplete && !complete;
+            if (justCompleted)
+            {
+                if (cookingEvents != null) cookingEvents.OnCompleted.Invoke();
+                if (dishesResource != null) dishesResource.Add(1f);
+                onComplete.Invoke();
+            }
             complete = nowComplete;
-            if (justCompleted) cookingEvents.OnPlateCompleted.Invoke(transform);
+            if (justCompleted && cookingEvents != null) cookingEvents.OnPlateCompleted.Invoke(transform);
         }
 
         int NearestFreeSlot(Vector3 position)
