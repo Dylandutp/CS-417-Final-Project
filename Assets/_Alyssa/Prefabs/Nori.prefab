@@ -229,6 +229,7 @@ GameObject:
   - component: {fileID: 8451393737107203314}
   - component: {fileID: 4831907701447004753}
   - component: {fileID: -5819878773970962739}
+  - component: {fileID: 7371450434450133462}
   m_Layer: 0
   m_Name: Nori
   m_TagString: Untagged
@@ -497,10 +498,34 @@ MonoBehaviour:
       m_Calls: []
   onWrongIngredient:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7371450434450133462}
+        m_TargetAssemblyTypeName: Alyssa.RejectFeedback, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onNotReady:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7371450434450133462}
+        m_TargetAssemblyTypeName: Alyssa.RejectFeedback, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onRollComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -564,6 +589,25 @@ MonoBehaviour:
   lifetime: 0.8
   spread: 0.08
   detached: 0
+--- !u!114 &7371450434450133462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6228447810165660760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d94e98dc4c149f49bc8b4b9c38e4bf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RejectFeedback
+  clip: {fileID: 8300000, guid: ba70fbf90738080489880a8410085c66, type: 3}
+  volume: 0.8
+  pitchRange: {x: 0.8, y: 0.9}
+  burst: {fileID: 0}
+  shakeTarget: {fileID: 0}
+  shakeAmount: 0.02
+  shakeTime: 0.25
 --- !u!1 &7049605651493578638
 GameObject:
   m_ObjectHideFlags: 0
